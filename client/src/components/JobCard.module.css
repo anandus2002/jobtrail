@@ -1,0 +1,83 @@
+.card {
+  border: 1px solid #dfe7e2;
+  border-radius: 17px;
+  box-shadow: 0 2px 5px #12382104;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.43rem 1.48rem 1.21rem;
+  background: white;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+@media (hover: hover) {
+  .card:hover {
+    border-color: #9fcfb9;
+    box-shadow: 0 9px 24px #16482f0d;
+    transform: translateY(-3px);
+  }
+}
+.mark {
+  flex: 0 0 50px;
+  height: 50px;
+  width: 50px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  color: #fff;
+  background: #237c61;
+  font-weight: 740;
+}
+.head, .meta, .tags, .meta span, .meta time { display: flex; align-items: center; }
+.head { gap: .92rem; }
+.identity { min-width: 0; overflow-wrap: anywhere; }
+.identity h3 { font-size: clamp(1.09rem, 1.35vw, 1.23rem); line-height: 1.24; letter-spacing: -.027em; font-weight: 730; }
+.open { font: inherit; letter-spacing: inherit; text-align: left; overflow-wrap: anywhere; }
+.open::after { position: absolute; content: ''; inset: 0; border-radius: 17px; }
+.identity p { margin-top: .26rem; font-size: .97rem; color: #5b6a64; font-weight: 480; }
+.bookmark {
+  z-index: 1;
+  height: 40px;
+  width: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  color: #708079;
+  border-radius: 50%;
+  margin: -.4rem -.6rem 0 auto;
+  align-self: flex-start;
+}
+.bookmark:hover, .bookmark[aria-pressed="true"] { color: var(--green); background: #eaf8f1; }
+.tags { gap: .55rem; padding-top: 1.24rem; margin: auto 0 1.24rem; flex-wrap: wrap; }
+.tags span {
+  border-radius: 7px;
+  padding: .32rem .68rem;
+  font-size: .84rem;
+  line-height: 1.3;
+  font-weight: 600;
+  background: #f1f4f3;
+  color: #516058;
+}
+.tags [data-category="Design"] { background: #f1ecff; color: #7549bf; }
+.tags [data-category="Development"] { background: #e8f1ff; color: #2c62b1; }
+.tags [data-category="Marketing"] { background: #fff1de; color: #a35517; }
+.tags [data-category="Sales"] { background: #fbe7de; color: #994226; }
+.tags [data-category="Data"] { background: #def4f6; color: #156673; }
+.tags [data-category="Product"] { background: #ffebf3; color: #ad3f73; }
+.meta {
+  border-top: 1px solid #e8eeeb;
+  justify-content: space-between;
+  padding-top: 1rem;
+  margin-top: 0;
+  gap: .65rem;
+  font-size: .89rem;
+  font-weight: 470;
+  color: #5c6d65;
+}
+.meta span, .meta time { gap: .36rem; overflow-wrap: anywhere; }
+.meta time { flex-shrink: 0; }
+.meta svg { color: #74857c; }
+@media (max-width: 1200px) {
+  .card { padding: 1.15rem; }
+  .head { gap: .7rem; }
+}

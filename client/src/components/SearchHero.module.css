@@ -1,0 +1,111 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #e7f8ef;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(72%, 1120px);
+  background: url('/trail.webp') right center / 100% 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent 0%, #000 27%);
+  z-index: -1;
+}
+.inner { padding-block: clamp(4.6rem, 5.8vw, 6rem) clamp(4.9rem, 6.1vw, 6.45rem); }
+.hero h1 {
+  color: #102e25;
+  letter-spacing: -.058em;
+  font-size: clamp(2.9rem, 4.5vw, 4.05rem);
+  font-weight: 820;
+  line-height: 1.13;
+}
+.hero h1 span { color: #087d55; position: relative; display: inline-block; }
+.hero h1 span::after {
+  content: '';
+  position: absolute;
+  bottom: -.13em;
+  width: 95%;
+  left: 1%;
+  height: .18em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 13' preserveAspectRatio='none'%3E%3Cpath d='M1 11Q100 -7 300 6Q316 9 306 10C180 6 111 5 3 13Q0 13 1 11Z' fill='%23f7be3f'/%3E%3C/svg%3E") center / 100% 100%;
+}
+.hero p { margin-top: 1.25rem; color: #435c52; font-size: clamp(1rem, 1.4vw, 1.18rem); line-height: 1.55; }
+.search, .keyword, .location { display: flex; align-items: center; }
+.search {
+  background: white;
+  padding: 8px;
+  margin-top: 2rem;
+  border-radius: 15px;
+  border: 1px solid #dcebe3;
+  box-shadow: 0 6px 18px #234d3710, 0 2px 4px #234d3708;
+  width: min(653px, 59%);
+}
+.keyword, .location { min-width: 0; color: #62736b; }
+.keyword { flex: 1.5; gap: .65rem; padding: 0 1.05rem 0 .9rem; }
+.keyword button { display: grid; place-items: center; min-height: 32px; }
+.keyword input, .location select {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  height: 44px;
+  color: #273c34;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.keyword input::placeholder { color: #66756f; opacity: 1; }
+.location { position: relative; flex: 1; min-width: 178px; }
+.location::before { content: ''; position: absolute; height: 28px; border-left: 1px solid #dae4de; }
+.location svg { position: absolute; pointer-events: none; }
+.location svg:first-child { left: .85rem; }
+.location svg:last-child { right: .75rem; }
+.location select { padding-inline: 2.55rem 1.95rem; color: #485950; }
+.search :global(.primary) { min-height: 50px; padding-inline: 1.65rem; }
+@media (min-width: 1750px) {
+  .hero::before { width: calc(50% + 315px); background-size: 100% auto; background-position: left center; }
+}
+@media (max-width: 1080px) {
+  .hero::before { width: 77%; right: -5%; background-size: auto 100%; }
+  .search { width: min(605px, 67%); }
+  .inner { padding-block: 4.1rem 4.5rem; }
+}
+@media (max-width: 910px) {
+  .hero::before { width: 70%; right: -8%; background-size: auto 87%; background-position: right bottom; mask-image: linear-gradient(to right, transparent 0%, #000 48%); }
+  .hero h1 { font-size: clamp(2.25rem, 5.1vw, 2.65rem); }
+  .hero p { max-width: 49%; margin-top: 1.05rem; }
+  .search { width: min(600px, 77%); }
+  .search :global(.primary) { padding-inline: 1rem; }
+  .keyword { padding-inline: .55rem; }
+  .inner { padding-block: 3.1rem 3.55rem; }
+}
+@media (max-width: 720px) {
+  .hero::before {
+    inset: auto 0 0;
+    width: 100%;
+    height: clamp(140px, 38vw, 215px);
+    background-position: right bottom;
+    background-size: auto 100%;
+    mask-image: linear-gradient(to bottom, transparent, black 17%);
+  }
+  .inner { padding: 2.25rem 0 clamp(140px, 38vw, 215px); }
+  .hero h1 { font-size: clamp(1.85rem, 8.55vw, 2.95rem); }
+  .hero p { max-width: 100%; margin-top: .95rem; text-wrap: balance; }
+  .search { width: 100%; margin-top: 1.25rem; }
+}
+@media (max-width: 580px) {
+  .search { flex-wrap: wrap; gap: 6px; padding: 7px; }
+  .keyword { flex: 1 0 100%; border-bottom: 1px solid var(--line); padding: 0 .5rem .28rem; }
+  .location::before { display: none; }
+  .location { min-width: 0; }
+  .location svg:first-child { left: .45rem; }
+  .location select { padding-left: 2.25rem; padding-right: 1.6rem; }
+  .location svg:last-child { right: .35rem; }
+  .search :global(.primary) { min-height: 44px; font-size: .94rem; }
+}
+@media (max-width: 369px) {
+  .search :global(.primary) { padding-inline: .68rem; }
+  .location svg:last-child { right: .12rem; }
+  .location select { padding-right: 1.25rem; padding-left: .4rem; }
+  .location svg:first-child { display: none; }
+}

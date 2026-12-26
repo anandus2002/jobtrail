@@ -1,0 +1,79 @@
+.header { background: white; position: relative; z-index: 5; }
+.bar, .brand, .nav, .nav a, .actions, .footRow, .social, .footer nav {
+  display: flex;
+  align-items: center;
+}
+.bar, .footRow { justify-content: space-between; gap: 1rem; }
+.bar { min-height: 78px; }
+.brand {
+  gap: .52rem;
+  letter-spacing: -.058em;
+  font-size: 1.82rem;
+  font-weight: 830;
+  color: var(--ink);
+}
+.nav { gap: clamp(1.6rem, 3vw, 2.8rem); }
+.nav a {
+  position: relative;
+  gap: .35rem;
+  color: #3f514a;
+  font-weight: 550;
+  min-height: 44px;
+}
+.nav a:hover, .nav a[aria-current], .footer nav > :hover, .social a:hover { color: var(--green); }
+.nav a[aria-current] { font-weight: 720; }
+.nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  height: 3px;
+  bottom: -1px;
+  inset-inline: 1px;
+  border-radius: 6px;
+  background: var(--green);
+}
+.nav a span { background: #e2f4ec; color: var(--dark-green); padding: .05rem .42rem; border-radius: 2rem; font-size: .84rem; }
+.menu { display: none; }
+.footer { background: white; border-top: 1px solid var(--line); padding: 2.4rem 0 1.5rem; color: #476058; }
+.footer .brand { font-size: 1.48rem; }
+.footer img { width: 35px; }
+.footer nav, .social { font-size: .94rem; font-weight: 550; gap: 1.6rem; }
+.social { gap: .7rem; }
+.social a {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #edf6f1;
+  color: #244a3c;
+}
+.disclaimer { border-top: 1px solid var(--line); margin-top: 1.6rem; padding-top: 1.5rem; font-size: .85rem; }
+@media (max-width: 880px) {
+  .footRow { align-items: flex-start; flex-direction: column; }
+  .footer nav { flex-wrap: wrap; gap: .85rem 1.35rem; }
+}
+@media (max-width: 760px) {
+  .bar { min-height: 66px; }
+  .brand { font-size: 1.45rem; gap: .32rem; }
+  .brand img { width: 34px; }
+  .actions { gap: .5rem; }
+  .actions :global(.primary) { min-height: 40px; font-size: .9rem; padding: .55rem .8rem; gap: .26rem; }
+  .menu { display: grid; place-items: center; width: 40px; height: 42px; margin-right: -8px; }
+  .nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: .6rem 5% 1.2rem;
+    border-top: 1px solid var(--line);
+    background: white;
+    box-shadow: 0 12px 16px #1d492815;
+  }
+  .nav[data-open="true"] { display: block; }
+  .nav a[aria-current]::after { display: none; }
+}
+@media (max-width: 355px) {
+  .bar { gap: .4rem; }
+  .actions { gap: .1rem; }
+  .brand { font-size: 1.26rem; }
+  .actions :global(.primary) { padding-inline: .6rem; }
+}

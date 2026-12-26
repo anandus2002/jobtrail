@@ -1,0 +1,90 @@
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+}
+
+:global(:root) {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: #142821;
+  background: #f8faf9;
+  --ink: #132d25;
+  --green: #087951;
+  --dark-green: #066444;
+  --muted: #57675f;
+  --line: #dce5e0;
+  --width: 1192px;
+  -webkit-font-smoothing: antialiased;
+}
+
+:global(*) { box-sizing: border-box; }
+:global(body), :global(h1), :global(h2), :global(h3), :global(p) { margin: 0; }
+:global(body:has(dialog[open])) { overflow: hidden; }
+:global(a) { color: inherit; text-decoration: none; }
+:global(button), :global(input), :global(textarea), :global(select) {
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+}
+:global(button), :global(select) { cursor: pointer; }
+:global(button) {
+  border: 0;
+  padding: 0;
+  background: none;
+  transition: color .16s ease, background .16s ease, border-color .16s ease;
+}
+:global(button:disabled) { opacity: .65; cursor: wait; }
+:global(select) { appearance: none; }
+:global(svg) { flex-shrink: 0; }
+:global(:focus-visible) { outline: 3px solid #168760; outline-offset: 4px; }
+:global(.container) { width: min(var(--width), 88%); margin-inline: auto; }
+:global(.primary), :global(.secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 45px;
+  padding: .7rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 650;
+  font-size: .98rem;
+  white-space: nowrap;
+}
+:global(.primary) { background: var(--green); color: white; }
+:global(.primary:hover) { background: var(--dark-green); }
+:global(.secondary) { border: 1px solid var(--line); background: white; }
+:global(.secondary:hover) { background: #ecf5f1; }
+
+.toast:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  position: fixed;
+  z-index: 10;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #114b38;
+  color: white;
+  box-shadow: 0 6px 24px #10281d2b;
+  padding: .95rem 1.4rem;
+  border-radius: 12px;
+  width: max-content;
+  max-width: 92vw;
+  font-weight: 550;
+  pointer-events: none;
+}
+@media (max-width: 1120px) {
+  :global(.container) { width: 92%; }
+}
+@media (max-width: 600px) {
+  :global(.container) { width: calc(100% - 36px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(html) { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(*) { transition: none !important; }
+}

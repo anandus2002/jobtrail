@@ -1,0 +1,60 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(548px, calc(100% - 28px));
+  max-height: 92dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2rem;
+  border-radius: 20px;
+  border: 0;
+  color: var(--ink);
+  box-shadow: 0 20px 80px #061b1240;
+  overflow-wrap: anywhere;
+}
+.dialog::backdrop { background: #0a271d70; backdrop-filter: blur(4px); }
+.dialog h2 { font-size: 1.72rem; letter-spacing: -.045em; margin-right: 2rem; }
+.dialog h3 { margin-top: 1.45rem; font-size: 1.1rem; }
+.dialog p { margin-top: .45rem; color: var(--muted); line-height: 1.55; }
+.close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 40px;
+  height: 40px;
+  color: #4c6056;
+  border-radius: 50%;
+  background: #f4f7f6;
+  display: grid;
+  place-items: center;
+}
+.close:hover { background: #e5f1ea; }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; margin-top: 1.25rem; }
+.half { min-width: 0; }
+.full, .actions { grid-column: 1 / -1; }
+.form label { display: block; margin-bottom: .4rem; font-weight: 650; font-size: .925rem; }
+.form input, .form textarea, .form select {
+  width: 100%;
+  background: white;
+  padding: .7rem .85rem;
+  border: 1px solid #cddbd3;
+  border-radius: 9px;
+  display: block;
+}
+.form textarea { line-height: 1.45; min-height: 110px; resize: vertical; }
+.form select { padding-right: 2.2rem; text-overflow: ellipsis; }
+.select { position: relative; }
+.select svg { position: absolute; pointer-events: none; right: .8rem; top: calc(50% - 8px); }
+.form [aria-invalid="true"] { border-color: #bd4620; }
+.form small { display: block; margin-top: .35rem; color: #a43c1c; font-size: .875rem; }
+.actions { display: flex; justify-content: flex-end; gap: .7rem; margin-top: .6rem; }
+.details { display: flex; align-items: center; gap: 1rem; }
+.details h2 { font-size: 1.45rem; }
+.details p { margin-top: .1rem; }
+.description { white-space: pre-wrap; margin-bottom: 1.8rem; }
+@media (max-width: 480px) {
+  .dialog { padding: 1.3rem; }
+  .close { top: 1rem; right: .8rem; }
+  .form { grid-template-columns: minmax(0,1fr); gap: .8rem; }
+}
